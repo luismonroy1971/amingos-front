@@ -23,6 +23,15 @@ export function isoToDdMm(iso) {
   return `${dd}/${mm}`
 }
 
+export function isoToDdMmYyyy(iso) {
+  if (!iso || typeof iso !== 'string') return ''
+  const parts = iso.split('-')
+  if (parts.length !== 3) return ''
+  const [yyyy, mm, dd] = parts
+  if (!yyyy || !mm || !dd) return ''
+  return `${dd}/${mm}/${yyyy}`
+}
+
 export function toIsoDate({ year, month, day }) {
   const yyyy = Number(year)
   const mm = Number(month)
@@ -33,4 +42,3 @@ export function toIsoDate({ year, month, day }) {
   if (dd < 1 || dd > 31) return null
   return `${String(yyyy).padStart(4, '0')}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`
 }
-

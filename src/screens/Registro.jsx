@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { createAmigo, fetchPersonaByDni } from '../api'
-import { parseDdMmYyyyToIso, isoToDdMm, toIsoDate } from '../date'
+import { parseDdMmYyyyToIso, isoToDdMmYyyy, toIsoDate } from '../date'
 
 const DOCUMENTOS = [
   { value: '01', label: 'DNI' },
@@ -61,7 +61,7 @@ export default function Registro({ onGoCumpleanos, onToast }) {
   const [loadingPersona, setLoadingPersona] = useState(false)
   const [saving, setSaving] = useState(false)
 
-  const fechaDdMm = useMemo(() => isoToDdMm(fechaIso), [fechaIso])
+  const fechaDdMmYyyy = useMemo(() => isoToDdMmYyyy(fechaIso), [fechaIso])
 
   function resetAutofillLocks() {
     setNombreBloqueado(false)
@@ -254,7 +254,7 @@ export default function Registro({ onGoCumpleanos, onToast }) {
           <div className={`field ${fechaDisabled ? 'field--disabled' : ''}`}>
             <div className="field__label">Fecha de Nacimiento *</div>
             {fechaIso ? (
-              <input className="input" value={fechaDdMm} disabled />
+              <input className="input" value={fechaDdMmYyyy} disabled />
             ) : (
               <div className="field__row">
                 <select className="input" value={dia} onChange={(e) => setDia(e.target.value)} disabled={fechaDisabled}>
@@ -281,7 +281,7 @@ export default function Registro({ onGoCumpleanos, onToast }) {
                 </select>
                 <input
                   className="input"
-                  type="password"
+                  type="text"
                   inputMode="numeric"
                   value={anioOculto}
                   onChange={(e) => setAnioOculto(e.target.value.replace(/[^\d]/g, '').slice(0, 4))}
@@ -290,7 +290,7 @@ export default function Registro({ onGoCumpleanos, onToast }) {
                 />
               </div>
             )}
-            <div className="hint">El año nunca se muestra en pantalla.</div>
+            <div className="hint">El año solo se muestra durante el registro.</div>
           </div>
 
           <label className="field">
